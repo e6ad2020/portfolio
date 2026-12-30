@@ -1,27 +1,9 @@
 ---
 // src/components/ui/Nav.astro
-import GradualBlur from './GradualBlur';
 ---
 
 <header class="nav-header">
   <nav class="nav-menu" aria-label="Main Navigation">
-    <div class="nav-blur-base" aria-hidden="true"></div>
-    <GradualBlur
-      client:load
-      className="nav-gradual-blur"
-      target="parent"
-      position="top"
-      height="100%"
-      strength={2.0}
-      layers={8}
-      curve="ease-out"
-      exponential={true}
-      saturation={1.35}
-      tint="rgba(14, 14, 19, 0.35)"
-      autoHide={false}
-      zIndex={0}
-      style={{ borderRadius: 'inherit' }}
-    />
     <ul class="nav-list">
       <li><a href="#about" class="nav-link">About</a></li>
       <li><a href="#work" class="nav-link">Work</a></li>
@@ -47,34 +29,21 @@ import GradualBlur from './GradualBlur';
   }
 
   .nav-menu {
-    position: relative;
     pointer-events: auto;
-    border-radius: var(--radius-full);
-    overflow: hidden;
-    background: rgba(14, 14, 19, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-
-  .nav-blur-base {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: rgba(14, 14, 19, 0.45);
-    backdrop-filter: blur(8px) saturate(120%);
-    -webkit-backdrop-filter: blur(8px) saturate(120%);
   }
 
   .nav-list {
-    position: relative;
-    z-index: 1;
     display: flex;
     align-items: center;
     gap: clamp(0.6rem, 1.2vw, 1.15rem);
     list-style: none;
     padding: 0.3rem 0.85rem;
+    background: rgba(14, 14, 19, 0.55);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
 
   .nav-link {
@@ -109,7 +78,7 @@ import GradualBlur from './GradualBlur';
   }
 
   @media (max-width: 768px) {
-    .nav-menu {
+    .nav-list {
       display: none;
     }
   }
