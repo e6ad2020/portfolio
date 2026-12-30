@@ -4,7 +4,11 @@
 }
 
 @media (max-width: 768px), (pointer: coarse) {
-  .gradual-blur {
+  .gradual-blur--top {
+    height: calc(4.5rem + env(safe-area-inset-top, 0px)) !important;
+  }
+
+  .gradual-blur--bottom {
     height: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
