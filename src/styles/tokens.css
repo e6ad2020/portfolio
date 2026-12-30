@@ -73,7 +73,7 @@
   --z-fallback: 3;
   --z-canvas: 4;
   --z-content: 10;
-  --z-edge-bar: 35;
+  --z-progressive-blur: 35;
   --z-nav: 50;
   --z-cursor: 999;
   --z-loader: 1000;

@@ -1,0 +1,157 @@
+---
+// src/components/ui/ProgressiveBlur.astro
+// Seamless multi-step CSS Progressive Blur along the bottom viewport edge.
+// Each layer is height-cropped to its active region so heavier blur radii only
+// sample the narrowest bottom strip of pixels.
+---
+
+<div class="progressive-blur" id="progressive-blur" aria-hidden="true">
+  <div class="progressive-blur__layer progressive-blur__layer--1"></div>
+  <div class="progressive-blur__layer progressive-blur__layer--2"></div>
+  <div class="progressive-blur__layer progressive-blur__layer--3"></div>
+  <div class="progressive-blur__layer progressive-blur__layer--4"></div>
+  <div class="progressive-blur__layer progressive-blur__layer--5"></div>
+  <div class="progressive-blur__tint"></div>
+</div>
+
+<style>
+  .progressive-blur {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: calc(clamp(92px, 11.5vh, 140px) + env(safe-area-inset-bottom, 0px));
+    z-index: var(--z-progressive-blur);
+    pointer-events: none;
+    contain: layout style paint;
+    opacity: 1;
+    transition: opacity 0.45s var(--ease-out-expo);
+    will-change: opacity;
+  }
+
+  .progressive-blur.is-hidden {
+    opacity: 0;
+  }
+
+  .progressive-blur__layer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    transform: translateZ(0);
+  }
+
+  .progressive-blur__layer--1 {
+    height: 100%;
+    backdrop-filter: blur(0.75px);
+    -webkit-backdrop-filter: blur(0.75px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%);
+  }
+
+  .progressive-blur__layer--2 {
+    height: 82%;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 28%, #000 100%);
+  }
+
+  .progressive-blur__layer--3 {
+    height: 64%;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 35%, #000 100%);
+  }
+
+  .progressive-blur__layer--4 {
+    height: 46%;
+    backdrop-filter: blur(11px);
+    -webkit-backdrop-filter: blur(11px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 44%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 44%, #000 100%);
+  }
+
+  .progressive-blur__layer--5 {
+    height: 30%;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 56%, #000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 56%, #000 100%);
+  }
+
+  .progressive-blur__tint {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      rgba(7, 7, 9, 0) 0%,
+      rgba(7, 7, 9, 0.14) 45%,
+      rgba(7, 7, 9, 0.46) 80%,
+      rgba(7, 7, 9, 0.78) 100%
+    );
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .progressive-blur__layer {
+      display: none;
+    }
+
+    .progressive-blur__tint {
+      background: linear-gradient(
+        to bottom,
+        rgba(7, 7, 9, 0) 0%,
+        rgba(7, 7, 9, 0.65) 55%,
+        rgba(7, 7, 9, 0.95) 100%
+      );
+    }
+  }
+
+  @media (max-width: 768px), (pointer: coarse) {
+    .progressive-blur {
+      height: calc(74px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .progressive-blur__layer--5 {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .progressive-blur {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function initProgressiveBlur() {
+    const el = document.getElementById('progressive-blur');
+    if (!el || el.dataset.progressiveBlurInit === 'true') return;
+    el.dataset.progressiveBlurInit = 'true';
+
+    const footer = document.querySelector('footer.footer');
+    if (!footer || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          el.classList.toggle('is-hidden', entry.isIntersecting);
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(footer);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initProgressiveBlur);
+  } else {
+    initProgressiveBlur();
+  }
+  document.addEventListener('astro:page-load', initProgressiveBlur);
+</script>

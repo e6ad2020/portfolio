@@ -7,7 +7,7 @@ import '../styles/base.css';
 import { Scene } from '../webgl/Scene';
 import { Cursor } from '../components/ui/Cursor';
 import Nav from '../components/ui/Nav.astro';
-import BottomGlassBar from '../components/ui/BottomGlassBar.astro';
+import ProgressiveBlur from '../components/ui/ProgressiveBlur.astro';
 
 interface Props {
   title?: string;
@@ -82,8 +82,8 @@ const ogImageURL = new URL('/og-image.png', canonicalURL);
       <slot />
     </main>
 
-    <!-- Lightweight Bottom Frosted / Liquid Glass Edge Bar -->
-    <BottomGlassBar />
+    <!-- Bottom Viewport Progressive Blur -->
+    <ProgressiveBlur />
 
     <script>
       import { initSmoothScroll } from '../lib/motion';
