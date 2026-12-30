@@ -1,0 +1,17 @@
+.gradual-blur {
+  pointer-events: none;
+  contain: layout style paint;
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  .gradual-blur--bottom {
+    height: calc(5.25rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradual-blur,
+  .gradual-blur > div {
+    transition: none !important;
+  }
+}

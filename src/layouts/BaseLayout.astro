@@ -7,6 +7,7 @@ import '../styles/base.css';
 import { Scene } from '../webgl/Scene';
 import { Cursor } from '../components/ui/Cursor';
 import Nav from '../components/ui/Nav.astro';
+import GradualBlur from '../components/ui/GradualBlur';
 
 interface Props {
   title?: string;
@@ -80,6 +81,24 @@ const ogImageURL = new URL('/og-image.png', canonicalURL);
     <main id="main-content">
       <slot />
     </main>
+
+    <!-- Bottom Viewport Progressive Blur (React Bits GradualBlur) -->
+    <GradualBlur
+      client:load
+      className="gradual-blur--bottom"
+      target="page"
+      position="bottom"
+      height="7rem"
+      strength={2.2}
+      layers={8}
+      curve="bezier"
+      exponential={true}
+      saturation={1.4}
+      tint="rgba(7, 7, 9, 0.45)"
+      autoHide={true}
+      duration={0.2}
+      zIndex={35}
+    />
 
     <script>
       import { initSmoothScroll } from '../lib/motion';
